@@ -10,20 +10,20 @@ import org.junit.jupiter.api.Test;
 /** Arrange / Act / Assert, one behaviour per test — the shape the labs extend. */
 class VersionTest {
 
+  private static final Version CURRENT = Version.parse("1.4.2");
+
   @Test
   @DisplayName("parse reads MAJOR.MINOR.PATCH")
   void parse_reads_the_three_numbers() {
-    Version version = Version.parse("1.4.2");
-
-    assertEquals(1, version.major());
-    assertEquals(4, version.minor());
-    assertEquals(2, version.patch());
+    assertEquals(1, CURRENT.major());
+    assertEquals(4, CURRENT.minor());
+    assertEquals(2, CURRENT.patch());
   }
 
   @Test
   @DisplayName("a feature resets the patch")
   void next_minor_resets_the_patch() {
-    Version next = Version.parse("1.4.2").nextMinor();
+    Version next = CURRENT.nextMinor();
 
     assertEquals("1.5.0", next.toString());
   }
@@ -31,7 +31,7 @@ class VersionTest {
   @Test
   @DisplayName("a breaking change resets minor and patch")
   void next_major_resets_minor_and_patch() {
-    Version next = Version.parse("1.4.2").nextMajor();
+    Version next = CURRENT.nextMajor();
 
     assertEquals("2.0.0", next.toString());
   }
