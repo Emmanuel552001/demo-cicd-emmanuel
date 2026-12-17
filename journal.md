@@ -15,3 +15,5 @@
 ### Étape 7 — `maven.compiler.release` à 25
 
 - Prédiction : seule `build (25)` compile encore ; `build (21)` échoue, car javac 21 ne sait pas produire du bytecode pour la release 25.
+- Erreur exacte de `build (21)` ([run](https://github.com/Emmanuel552001/demo-cicd-emmanuel/actions/runs/50005647827)) : `[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.15.0:compile (default-compile) on project demo-cicd: Fatal error compiling: error: release version 25 not supported -> [Help 1]`
+- Écart : aucun, `build (25)` est restée verte.
