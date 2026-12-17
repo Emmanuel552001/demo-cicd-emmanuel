@@ -21,6 +21,14 @@ class VersionTest {
   }
 
   @Test
+  @DisplayName("a fix moves only the patch")
+  void next_patch_moves_only_the_patch() {
+    Version next = CURRENT.nextPatch();
+
+    assertEquals("1.4.3", next.toString());
+  }
+
+  @Test
   @DisplayName("a feature resets the patch")
   void next_minor_resets_the_patch() {
     Version next = CURRENT.nextMinor();
