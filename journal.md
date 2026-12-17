@@ -11,3 +11,7 @@
 - 1er run (setup-java) : `maven cache is not found`
 - 2e run (setup-java) : `Cache restored from key: setup-java-Linux-x64-maven-d487742443d557c93d7fb93a80484cbf4450c57ce808688bc68ea41629cddc6f`
 - Écart : prévu 1 min 30, réel 19 s puis 15 s. Le 1er run n'avait aucun cache et a dû télécharger les dépendances Maven, puis il a sauvegardé `~/.m2/repository` en fin de job. Le 2e run l'a restauré et a évité ces téléchargements.
+
+### Étape 7 — `maven.compiler.release` à 25
+
+- Prédiction : seule `build (25)` compile encore ; `build (21)` échoue, car javac 21 ne sait pas produire du bytecode pour la release 25.
