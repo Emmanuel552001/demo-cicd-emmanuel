@@ -21,3 +21,5 @@
 ### Étape 10 — upload sans fichier, sans `if-no-files-found: error`
 
 - Prédiction : job vert, car la valeur par défaut est `warn` ; un simple avertissement et aucun artifact dans le run.
+- Ligne de l'upload ([run](https://github.com/Emmanuel552001/demo-cicd-emmanuel/actions/runs/50005999139)) : `No files were found with the provided path: dossier-inexistant/. No artifacts will be uploaded.`
+- Écart : aucun, job vert (avertissement jaune seulement) et 0 artifact dans le run.
