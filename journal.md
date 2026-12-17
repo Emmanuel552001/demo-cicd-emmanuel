@@ -5,5 +5,9 @@
 | Run     | Heure | Durée | Lien du run |
 | ------- | ----- | ----- | ----------- |
 | prévu   | 08:58 | 1 min 30 | — |
-| 1er run |       |       |             |
-| 2e run  |       |       |             |
+| 1er run | 08:58 | 19 s | [run, tentative 1](https://github.com/Emmanuel552001/demo-cicd-emmanuel/actions/runs/50005456316/attempts/1) |
+| 2e run  | 08:58 | 15 s | [run, tentative 2](https://github.com/Emmanuel552001/demo-cicd-emmanuel/actions/runs/50005456316/attempts/2) |
+
+- 1er run (setup-java) : `maven cache is not found`
+- 2e run (setup-java) : `Cache restored from key: setup-java-Linux-x64-maven-d487742443d557c93d7fb93a80484cbf4450c57ce808688bc68ea41629cddc6f`
+- Écart : prévu 1 min 30, réel 19 s puis 15 s. Le 1er run n'avait aucun cache et a dû télécharger les dépendances Maven, puis il a sauvegardé `~/.m2/repository` en fin de job. Le 2e run l'a restauré et a évité ces téléchargements.
